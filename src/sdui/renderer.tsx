@@ -1,4 +1,3 @@
-import React from 'react';
 import type {SDUIComponent} from './types';
 import {renderComponent as renderRegisteredComponent} from './registry';
 
