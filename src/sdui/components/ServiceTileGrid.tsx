@@ -1,0 +1,59 @@
+import React from 'react';
+import {View, Text, ScrollView, ImageBackground, Dimensions} from 'react-native';
+import type {SDUIComponentNode} from '../schema/types';
+import IMAGE_MAP from './images';
+import {safeText} from './utils';
+import {styles} from './sharedStyles';
+
+const SCREEN_WIDTH = Dimensions.get('window').width;
+const HORIZONTAL_PADDING = Math.max(16, Math.round(SCREEN_WIDTH * 0.04));
+
+export const ServiceTileGrid = {
+  name: 'ServiceTileGrid',
+  description: 'Grid of car check service tiles.',
+  props: ['title', 'tiles', 'layout', 'columns', 'scrollable'],
+  render: (component: SDUIComponentNode) => {
+    const tiles = Array.isArray(component.props?.tiles) ? component.props.tiles : [];
+    const isGrid = component.props?.layout === 'grid' || component.props?.scrollable === false;
+    const columns = Math.max(1, Number(component.props?.columns ?? 2));
+    const tileWidth = Math.round((SCREEN_WIDTH - HORIZONTAL_PADDING * 2 - 14 * (columns - 1)) / columns);
+
+    return (
+      <View key={component.id} style={styles.section}>
+        <Text style={styles.sectionTitle}>{safeText(component.props?.title)}</Text>
+        {isGrid ? (
+          <View style={styles.gridRow}>
+            {tiles.map((tile: any) => (
+              <View key={tile.id} style={[styles.serviceTile, {width: tileWidth}]}> 
+                {tile.image ? (
+                  <ImageBackground source={IMAGE_MAP[tile.image] ?? IMAGE_MAP.all} style={styles.serviceTileBackground}>
+                    <Text style={styles.serviceLabel} numberOfLines={1} ellipsizeMode="tail">
+                      {safeText(tile.label)}
+                    </Text>
+                  </ImageBackground>
+                ) : null}
+              </View>
+            ))}
+          </View>
+        ) : (
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={styles.gridRow}
+            contentContainerStyle={styles.gridRowContent}
+          >
+            {tiles.map((tile: any) => (
+              <View key={tile.id}>
+                {tile.image ? (
+                  <ImageBackground source={IMAGE_MAP[tile.image] ?? IMAGE_MAP.all} style={styles.serviceTile}>
+                    <Text style={styles.serviceLabel}>{safeText(tile.label)}</Text>
+                  </ImageBackground>
+                ) : null}
+              </View>
+            ))}
+          </ScrollView>
+        )}
+      </View>
+    );
+  },
+};

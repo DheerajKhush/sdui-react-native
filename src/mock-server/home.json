@@ -173,7 +173,7 @@
         "props": {
           "title": "Car check services",
           "layout": "grid",
-          "columns": 2,
+          "columns": 3,
           "scrollable": false,
           "tiles": [
             { "id": "service_pdi", "label": "New car PDI", "image": "new_car_pdi" },
