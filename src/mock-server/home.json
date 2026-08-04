@@ -166,6 +166,14 @@
           ]
         }
       },
+       {
+        "id": "heroBanner",
+        "type": "PromoBanner",
+        "version": "1.0",
+        "props": {
+          "image": "orbit_banner"  
+        }
+      },
       {
         "id": "carCheckServicesGrid",
         "type": "ServiceTileGrid",
@@ -183,6 +191,26 @@
             { "id": "service_insurance", "label": "Check car insurance", "image": "check_insurance" },
             { "id": "service_odometer", "label": "Odometer tampering", "image": "check_odometer" }
           ]
+        }
+      },
+  
+      {
+        "id": "bannerCarousel",
+        "type": "BannerCarousel",
+        "version": "1.0",
+        "props": {
+          "cards": [
+            { "id": "carousel_1", "image": "Carousel_Widget_1" },
+            { "id": "carousel_2", "image": "Carousel_Widget_2" }
+          ]
+        }
+      },
+      {
+        "id": "dhoniBanner",
+        "type": "PromoBanner",
+        "version": "1.0",
+        "props": {
+          "image": "Dhoni-msite-app-banner"
         }
       },
       {

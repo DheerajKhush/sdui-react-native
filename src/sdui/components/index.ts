@@ -5,6 +5,8 @@ export {SectionHeader} from './SectionHeader';
 export {FeaturedCardRail} from './FeaturedCardRail';
 export {IconTileRail} from './IconTileRail';
 export {ServiceTileGrid} from './ServiceTileGrid';
+export {BannerCarousel} from './BannerCarousel';
+export {PromoBanner} from './PromoBanner';
 export {BottomNavigationBar} from './BottomNavigationBar';
 export {styles} from './sharedStyles';
 export {safeText, isSelected} from './utils';

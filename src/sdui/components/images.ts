@@ -29,6 +29,10 @@ const IMAGE_MAP: Record<string, any> = {
   check_challan: require('../../../assets/check_challan.png'),
   check_insurance: require('../../../assets/check_car_insurance.png'),
   check_odometer: require('../../../assets/check_odometer_tampering.png'),
+  orbit_banner: require('../../../assets/banner_add_your_car_to_orbit.png'),
+  "Carousel_Widget_1": require('../../../assets/Carousel_Widget_1.png'),
+  "Carousel_Widget_2": require('../../../assets/Carousel_Widget_2.png'),
+  "Dhoni-msite-app-banner": require('../../../assets/Dhoni-msite-app-banner.png'),
 };
 
 export default IMAGE_MAP;

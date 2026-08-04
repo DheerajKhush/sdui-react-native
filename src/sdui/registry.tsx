@@ -9,6 +9,8 @@ import {
   FeaturedCardRail,
   IconTileRail,
   ServiceTileGrid,
+  BannerCarousel,
+  PromoBanner,
   BottomNavigationBar,
   styles,
 } from './components';
@@ -31,6 +33,8 @@ export const componentRegistry: Record<string, ComponentRegistryEntry> = {
   FeaturedCardRail,
   IconTileRail,
   ServiceTileGrid,
+  BannerCarousel,
+  PromoBanner,
   BottomNavigationBar,
 };
 

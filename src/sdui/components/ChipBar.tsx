@@ -26,12 +26,12 @@ export const ChipBar = {
             <View key={chip.id} style={styles.chip}>
                 {!options?.collapsed  && 
               <View style={[styles.chipIcon, selected && styles.chipIconSelected]}>
-                {/* {chip.icon ? (
+                {chip.icon ? (
                   <Image
                     source={IMAGE_MAP[chip.icon] ?? IMAGE_MAP.all}
                     style={[styles.chipImage, selected && styles.chipImageSelected]}
                   />
-                ) : null} */}
+                ) : null}
               </View>
         }
               <Text style={[styles.chipLabel, selected && styles.chipLabelSelected]}>{safeText(chip.label)}</Text>

@@ -6,7 +6,7 @@ const SCREEN_WIDTH = Dimensions.get('window').width;
 const HORIZONTAL_PADDING = Math.max(16, Math.round(SCREEN_WIDTH * 0.04));
 const FEATURE_CARD_WIDTH = Math.round((SCREEN_WIDTH - HORIZONTAL_PADDING * 2 - 18) / 3);
 const SERVICE_CARD_WIDTH = Math.round((SCREEN_WIDTH - HORIZONTAL_PADDING * 2  ) / 3);
-
+const BANNER_WIDTH = Math.round(SCREEN_WIDTH - HORIZONTAL_PADDING );
 export const styles = StyleSheet.create({
   section: {
     marginBottom: 22,
@@ -135,15 +135,17 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
     marginRight: 8,
   },
-  chipIconSelected: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: '#fff',
-  },
+//   chipIconSelected: {
+//     width: 64,
+//     height: 64,
+//     borderRadius: 32,
+//    // backgroundColor: '#fff',
+//   },
   chipImage: {
     width: 48,
     height: 48,
+    borderRadius: 24,
+    backgroundColor: 'transparent',
     resizeMode: 'cover',
   },
   chipImageSelected: {
@@ -224,6 +226,56 @@ export const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 15,
     fontWeight: '500',
+  },
+  promoBanner: {
+    width: BANNER_WIDTH,
+    minHeight: BANNER_WIDTH * 0.44,
+    borderRadius: 20,
+    marginBottom: 22,
+    alignSelf: 'center',
+    overflow: 'hidden',
+  },
+  promoBannerImage: {
+    resizeMode: 'contain',
+    width: '100%',
+    height: '100%',
+  },
+  carouselContainer: {
+    width: SCREEN_WIDTH,
+    alignItems: 'center',
+    marginBottom: 22,
+  },
+  carouselContent: {
+    alignItems: 'center',
+  },
+  carouselItemWrapper: {
+    marginHorizontal: 10,
+  },
+  carouselItem: {
+    width: '100%',
+    height: Math.round(SCREEN_WIDTH * 0.46),
+    borderRadius: 22,
+    overflow: 'hidden',
+    backgroundColor: '#f7f7ff',
+  },
+  carouselImage: {
+    resizeMode: 'contain',
+    borderRadius: 22,
+  },
+  carouselDots: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    marginTop: 12,
+  },
+  carouselDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: 'rgba(0,0,0,0.18)',
+    marginHorizontal: 4,
+  },
+  carouselDotActive: {
+    backgroundColor: '#402cd3',
   },
   sectionTitle: {
     fontSize: 22,
