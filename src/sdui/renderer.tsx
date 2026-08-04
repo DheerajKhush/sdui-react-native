@@ -1,6 +1,14 @@
 import type {SDUIComponent} from './types';
-import {renderComponent as renderRegisteredComponent} from './registry';
+import {renderFromRegistry} from './registry.tsx';
 
-export function renderComponent(component: SDUIComponent) {
-  return renderRegisteredComponent(component);
+export interface RenderOptions {
+  collapsed?: boolean;
+}
+
+export function renderComponent(component: SDUIComponent, options?: RenderOptions) {
+  return renderFromRegistry(component, options);
+}
+
+export function renderScreen(screen: {sections: SDUIComponent[]}, options?: RenderOptions) {
+  return screen.sections.map(section => renderFromRegistry(section, options));
 }

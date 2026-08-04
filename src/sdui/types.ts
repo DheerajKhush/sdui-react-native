@@ -1,15 +1,11 @@
-export type ComponentType = 'container' | 'text' | 'image' | 'button';
+import type {
+  SDUIComponentNode,
+  SDUIScreen as SDUIScreenSchema,
+  SDUIAction,
+  SDUIStyle,
+} from './schema/types';
 
-export interface SDUIComponent {
-  id: string;
-  type: ComponentType;
-  props?: Record<string, unknown>;
-  children?: SDUIComponent[];
-}
-
-export interface SDUIScreen {
-  screen: {
-    id: string;
-    components: SDUIComponent[];
-  };
-}
+export type SDUIComponent = SDUIComponentNode;
+export type SDUIScreen = SDUIScreenSchema;
+export type SDUIComponentAction = SDUIAction;
+export type SDUIComponentStyle = SDUIStyle;
