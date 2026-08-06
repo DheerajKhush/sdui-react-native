@@ -167,15 +167,6 @@
         }
       },
       {
-        "id": "emiSelector",
-        "type": "SectionHeader",
-        "version": "1.0",
-        "props": {
-          "title": "EMI Calculator (use details page)",
-          "badge": "Tap a loan to check"
-        }
-      },
-      {
         "id": "promoActionCard",
         "type": "ActionableCard",
         "version": "1.0",
@@ -188,19 +179,7 @@
           { "type": "navigate", "target": { "screenId": "detail" }, "params": { "source": "home", "promo": "orbit" } }
         ]
       },
-      {
-        "id": "loanOfferCard",
-        "type": "ActionableCard",
-        "version": "1.0",
-        "props": {
-          "title": "Loan offer",
-          "subtitle": "Check EMI and offers",
-          "image": "buy_used_card"
-        },
-        "actions": [
-          { "type": "navigate", "target": { "screenId": "detail" }, "params": { "source": "home", "promo": "loan_offer", "loanAmount": 660000 } }
-        ]
-      },
+
       {
         "id": "heroBanner",
         "type": "PromoBanner",
