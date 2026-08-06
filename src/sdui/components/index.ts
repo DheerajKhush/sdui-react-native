@@ -1,4 +1,5 @@
 export {AppStatusHeader} from './AppStatusHeader';
+export {BannerCarousel} from './BannerCarousel';
 export {SearchHeader} from './SearchHeader';
 export {ChipBar} from './ChipBar';
 export {SectionHeader} from './SectionHeader';

@@ -1,31 +1,10 @@
 import React from 'react';
-import { StatusBar, StyleSheet, ScrollView, View } from 'react-native';
+import { StatusBar, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { renderComponent } from './src/sdui/renderer';
 import { SDUIActionProvider } from './src/sdui/actions';
-import ScreenHost from './src/sdui/ScreenHost';
-import type { SDUIScreenPayload } from './src/sdui/schema/types';
-import homeData from './src/mock-server/home.json';
-
-const homePage = homeData as SDUIScreenPayload;
+import { NavigationShell } from './src/sdui/NavigationShell';
 
 export default function App() {
-  const [isHeaderCollapsed, setIsHeaderCollapsed] = React.useState(false);
-  const sections = homePage.screen?.sections ?? [];
-  const bottomNav = sections.find(
-    section => section.type === 'BottomNavigationBar',
-  );
-  const searchHeader = sections.find(section => section.type === 'SearchHeader');
-  const categoryChipBar = sections.find(section => section.id === 'categoryChipBar');
-  const collapseEnabled = categoryChipBar?.props?.collapseOnScroll !== false;
-
-  const handleScroll = React.useCallback((event: any) => {
-    const nextCollapsed = event.nativeEvent.contentOffset.y > 96;
-    setIsHeaderCollapsed(current =>
-      current === nextCollapsed ? current : nextCollapsed,
-    );
-  }, []);
-
   return (
     <View style={styles.root}>
       <StatusBar
@@ -35,26 +14,7 @@ export default function App() {
       />
       <SafeAreaView style={styles.safeArea} edges={['left', 'right', 'bottom']}>
         <SDUIActionProvider>
-          <ScrollView
-            style={styles.scrollView}
-            contentContainerStyle={styles.contentContainer}
-            showsVerticalScrollIndicator={false}
-            onScroll={handleScroll}
-            scrollEventThrottle={16}
-          >
-            <ScreenHost />
-          </ScrollView>
-        {isHeaderCollapsed && collapseEnabled ? (
-          <View style={styles.collapsedHeaderOverlay}>
-            {searchHeader ? renderComponent(searchHeader, { collapsed: true }) : null}
-            {categoryChipBar ? renderComponent(categoryChipBar, { collapsed: true }) : null}
-          </View>
-        ) : null}
-        {bottomNav ? (
-          <View style={styles.bottomNavOverlay}>
-            {renderComponent(bottomNav)}
-          </View>
-        ) : null}
+          <NavigationShell />
         </SDUIActionProvider>
       </SafeAreaView>
     </View>
@@ -69,27 +29,5 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: '#fff',
-  },
-  scrollView: {
-    flex: 1,
-    backgroundColor: '#fff',
-  },
-  contentContainer: {
-    paddingTop: 0,
-    paddingBottom: 116,
-  },
-  bottomNavOverlay: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 18,
-  },
-  collapsedHeaderOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    zIndex: 10,
-    elevation: 10,
   },
 });

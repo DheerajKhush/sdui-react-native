@@ -54,10 +54,7 @@ const ClickableCardComponent = (props: {component: SDUIComponentNode; options?: 
         style={styles.featuredCard}
         imageStyle={{resizeMode: 'cover'}}
       >
-        <View>
-          <Text style={styles.featuredCardTitle}>{String(title)}</Text>
-          {subtitle ? <Text style={{color: '#fff', opacity: 0.9}}>{String(subtitle)}</Text> : null}
-        </View>
+      
       </ImageBackground>
     </TouchableOpacity>
   );

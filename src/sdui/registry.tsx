@@ -1,8 +1,8 @@
 import React from 'react';
-import { View, Text } from 'react-native';
 import type { SDUIComponentNode } from './schema/types';
 import {
   AppStatusHeader,
+  BannerCarousel,
   SearchHeader,
   ChipBar,
   SectionHeader,
@@ -12,7 +12,6 @@ import {
   ClickableCard,
   BottomNavigationBar,
   FallbackComponent,
-  styles,
 } from './components';
 
 export interface ComponentRegistryEntry {
@@ -27,6 +26,7 @@ export interface ComponentRegistryEntry {
 
 export const componentRegistry: Record<string, ComponentRegistryEntry> = {
   AppStatusHeader,
+  BannerCarousel,
   SearchHeader,
   ChipBar,
   SectionHeader,
@@ -69,7 +69,7 @@ export function renderFromRegistry(
       },
     };
 
-    return FallbackComponent.render(fallbackComponent, options);
+    return FallbackComponent.render(fallbackComponent);
   }
 
   return entry.render(component, options);
