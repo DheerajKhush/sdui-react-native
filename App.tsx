@@ -1,7 +1,9 @@
 import React from 'react';
-import { StatusBar, StyleSheet, ScrollView, Text, View } from 'react-native';
+import { StatusBar, StyleSheet, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { renderComponent, renderScreen } from './src/sdui/renderer';
+import { renderComponent } from './src/sdui/renderer';
+import { SDUIActionProvider } from './src/sdui/actions';
+import ScreenHost from './src/sdui/ScreenHost';
 import type { SDUIScreenPayload } from './src/sdui/schema/types';
 import homeData from './src/mock-server/home.json';
 
@@ -15,9 +17,6 @@ export default function App() {
   );
   const searchHeader = sections.find(section => section.type === 'SearchHeader');
   const categoryChipBar = sections.find(section => section.id === 'categoryChipBar');
-  const scrollSections = sections.filter(
-    section => section.type !== 'BottomNavigationBar',
-  );
   const collapseEnabled = categoryChipBar?.props?.collapseOnScroll !== false;
 
   const handleScroll = React.useCallback((event: any) => {
@@ -35,19 +34,16 @@ export default function App() {
         backgroundColor="#402cd3"
       />
       <SafeAreaView style={styles.safeArea} edges={['left', 'right', 'bottom']}>
-        <ScrollView
-          style={styles.scrollView}
-          contentContainerStyle={styles.contentContainer}
-          showsVerticalScrollIndicator={false}
-          onScroll={handleScroll}
-          scrollEventThrottle={16}
-        >
-          {homePage.screen ? (
-            renderScreen({ ...homePage.screen, sections: scrollSections })
-          ) : (
-            <Text>Failed to load home screen</Text>
-          )}
-        </ScrollView>
+        <SDUIActionProvider>
+          <ScrollView
+            style={styles.scrollView}
+            contentContainerStyle={styles.contentContainer}
+            showsVerticalScrollIndicator={false}
+            onScroll={handleScroll}
+            scrollEventThrottle={16}
+          >
+            <ScreenHost />
+          </ScrollView>
         {isHeaderCollapsed && collapseEnabled ? (
           <View style={styles.collapsedHeaderOverlay}>
             {searchHeader ? renderComponent(searchHeader, { collapsed: true }) : null}
@@ -59,6 +55,7 @@ export default function App() {
             {renderComponent(bottomNav)}
           </View>
         ) : null}
+        </SDUIActionProvider>
       </SafeAreaView>
     </View>
   );

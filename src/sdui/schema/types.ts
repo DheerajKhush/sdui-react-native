@@ -5,7 +5,13 @@ export type SDUIComponentVersion = string;
 export type SDUISpacingToken = 'none' | 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
 export type SDUIStyleValue = SDUISpacingToken | number | string;
 
-export type SDUIActionType = 'navigate' | 'update_state' | 'open_bottom_sheet' | 'compute_value';
+export type SDUIActionType =
+  | 'navigate'
+  | 'update_state'
+  | 'update-local-state'
+  | 'open_bottom_sheet'
+  | 'compute_value'
+  | 'compute-derived-value';
 
 export interface SDUIStyle {
   backgroundColor?: string;

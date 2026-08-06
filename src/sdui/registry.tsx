@@ -9,9 +9,9 @@ import {
   FeaturedCardRail,
   IconTileRail,
   ServiceTileGrid,
-  BannerCarousel,
-  PromoBanner,
+  ClickableCard,
   BottomNavigationBar,
+  FallbackComponent,
   styles,
 } from './components';
 
@@ -33,9 +33,11 @@ export const componentRegistry: Record<string, ComponentRegistryEntry> = {
   FeaturedCardRail,
   IconTileRail,
   ServiceTileGrid,
-  BannerCarousel,
-  PromoBanner,
+  ClickableCard,
+  ActionableCard: ClickableCard,
+  PromoBanner: ClickableCard,
   BottomNavigationBar,
+  FallbackComponent,
 };
 
 export const componentTypes = Object.keys(componentRegistry);
@@ -47,12 +49,27 @@ export function renderFromRegistry(
   const entry = componentRegistry[component.type];
 
   if (!entry) {
-    console.warn(`[SDUI] Unknown component type: ${component.type}`);
-    return (
-      <View key={component.id} style={styles.unsupportedComponent}>
-        <Text>Unsupported component: {component.type}</Text>
-      </View>
+    // Log unknown component for debugging
+    console.warn(
+      `[SDUI] Unknown component type: "${component.type}"`,
+      'Component ID:',
+      component.id,
+      'Raw JSON:',
+      JSON.stringify(component, null, 2)
     );
+
+    // Render a graceful fallback component instead of crashing
+    const fallbackComponent: SDUIComponentNode = {
+      id: `fallback-${component.id}`,
+      type: 'FallbackComponent',
+      version: '1.0',
+      props: {
+        originalType: component.type,
+        componentId: component.id,
+      },
+    };
+
+    return FallbackComponent.render(fallbackComponent, options);
   }
 
   return entry.render(component, options);

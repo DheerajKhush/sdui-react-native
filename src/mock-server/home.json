@@ -166,13 +166,51 @@
           ]
         }
       },
-       {
+      {
+        "id": "emiSelector",
+        "type": "SectionHeader",
+        "version": "1.0",
+        "props": {
+          "title": "EMI Calculator (use details page)",
+          "badge": "Tap a loan to check"
+        }
+      },
+      {
+        "id": "promoActionCard",
+        "type": "ActionableCard",
+        "version": "1.0",
+        "props": {
+          "title": "Add your car to Orbit",
+          "subtitle": "Enjoy 3-months Spotify Premium",
+          "image": "orbit_banner"
+        },
+        "actions": [
+          { "type": "navigate", "target": { "screenId": "detail" }, "params": { "source": "home", "promo": "orbit" } }
+        ]
+      },
+      {
+        "id": "loanOfferCard",
+        "type": "ActionableCard",
+        "version": "1.0",
+        "props": {
+          "title": "Loan offer",
+          "subtitle": "Check EMI and offers",
+          "image": "buy_used_card"
+        },
+        "actions": [
+          { "type": "navigate", "target": { "screenId": "detail" }, "params": { "source": "home", "promo": "loan_offer", "loanAmount": 660000 } }
+        ]
+      },
+      {
         "id": "heroBanner",
         "type": "PromoBanner",
         "version": "1.0",
         "props": {
           "image": "orbit_banner"  
-        }
+        },
+        "actions": [
+          { "type": "navigate", "target": { "screenId": "detail" }, "params": { "source": "home", "promo": "hero" } }
+        ]
       },
       {
         "id": "carCheckServicesGrid",
@@ -196,12 +234,12 @@
   
       {
         "id": "bannerCarousel",
-        "type": "BannerCarousel",
+        "type": "FeaturedCardRail",
         "version": "1.0",
         "props": {
           "cards": [
-            { "id": "carousel_1", "image": "Carousel_Widget_1" },
-            { "id": "carousel_2", "image": "Carousel_Widget_2" }
+            { "id": "carousel_1", "title": "", "subtitle": "", "image": "Carousel_Widget_1" },
+            { "id": "carousel_2", "title": "", "subtitle": "", "image": "Carousel_Widget_2" }
           ]
         }
       },
