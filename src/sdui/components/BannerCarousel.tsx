@@ -9,7 +9,7 @@ const ITEM_WIDTH = Math.round(SCREEN_WIDTH * 0.75);
 const ITEM_MARGIN = 10;
 const SNAP_INTERVAL = ITEM_WIDTH + ITEM_MARGIN * 2;
 
-function BannerCarouselView({cards}: {cards: any[]}) {
+export function BannerCarouselView({cards}: {cards: any[]}) {
   const [activeIndex, setActiveIndex] = useState(0);
   const scrollX = useRef(new Animated.Value(0)).current;
   const listRef = useRef<Animated.FlatList<any>>(null);

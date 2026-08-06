@@ -5,12 +5,16 @@ import ScreenHost from './ScreenHost';
 import {renderComponent} from './renderer';
 import homeData from '../mock-server/home.json';
 
+type Props = {
+  ScreenHostComponent?: React.ComponentType;
+};
+
 const homeSections = (homeData as any).screen?.sections ?? [];
 const searchHeader = homeSections.find((s: any) => s.type === 'SearchHeader');
 const categoryChipBar = homeSections.find((s: any) => s.id === 'categoryChipBar');
 const bottomNav = homeSections.find((s: any) => s.type === 'BottomNavigationBar');
 
-export function NavigationShell() {
+export function NavigationShell({ScreenHostComponent = ScreenHost}: Props = {}) {
   const {navigationState, dispatchAction} = useSDUIActionContext();
   const isHome = navigationState.screenId === 'home';
   const [isHeaderCollapsed, setIsHeaderCollapsed] = React.useState(false);
@@ -57,7 +61,7 @@ export function NavigationShell() {
         showsVerticalScrollIndicator={false}
         onScroll={isHome ? handleScroll : undefined}
         scrollEventThrottle={16}>
-        <ScreenHost />
+        <ScreenHostComponent />
       </ScrollView>
 
       {isHome && isHeaderCollapsed && categoryChipBar?.props?.collapseOnScroll !== false && (

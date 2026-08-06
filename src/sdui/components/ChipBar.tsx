@@ -74,6 +74,6 @@ export const ChipBar = {
   description: 'Scrollable chip rail for category selection.',
   props: ['selected', 'chips', 'collapseOnScroll', 'collapsedText'],
   render: (component: SDUIComponentNode, options?: RenderOptions) => (
-    <ChipBarComponent component={component} options={options} />
+    <ChipBarComponent component={component} options={options} key={component.id}/>
   ),
 };

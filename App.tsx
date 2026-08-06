@@ -3,6 +3,10 @@ import { StatusBar, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SDUIActionProvider } from './src/sdui/actions';
 import { NavigationShell } from './src/sdui/NavigationShell';
+import StaticScreenHost from './src/static/StaticScreenHost';
+
+// Toggle to 'static' for benchmarking the hardcoded render path
+const RENDER_MODE: 'sdui' | 'static' = 'sdui';
 
 export default function App() {
   return (
@@ -14,7 +18,9 @@ export default function App() {
       />
       <SafeAreaView style={styles.safeArea} edges={['left', 'right', 'bottom']}>
         <SDUIActionProvider>
-          <NavigationShell />
+          <NavigationShell
+            ScreenHostComponent={RENDER_MODE === 'static' ? StaticScreenHost : undefined}
+          />
         </SDUIActionProvider>
       </SafeAreaView>
     </View>

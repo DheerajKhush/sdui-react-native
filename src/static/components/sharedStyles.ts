@@ -1,4 +1,4 @@
-import {Dimensions, StyleSheet} from 'react-native';
+import {Dimensions, StatusBar, StyleSheet} from 'react-native';
 
 // Design tokens - same as SDUI version
 const PURPLE = '#402cd3';
@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
   statusHeader: {
     backgroundColor: PURPLE,
     paddingHorizontal: HORIZONTAL_PADDING,
-    paddingTop: 18,
+    paddingTop: (StatusBar.currentHeight ?? 0) + 12,
     paddingBottom: 12,
     flexDirection: 'row',
     alignItems: 'center',
