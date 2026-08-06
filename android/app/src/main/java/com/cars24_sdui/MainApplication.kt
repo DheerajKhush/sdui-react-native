@@ -1,5 +1,7 @@
 package com.cars24_sdui
 
+import com.cars24_sdui.benchmark.BenchmarkPackage
+import com.cars24_sdui.benchmark.BenchmarkStartup
 import android.app.Application
 import com.facebook.react.PackageList
 import com.facebook.react.ReactApplication
@@ -14,13 +16,13 @@ class MainApplication : Application(), ReactApplication {
       context = applicationContext,
       packageList =
         PackageList(this).packages.apply {
-          // Packages that cannot be autolinked yet can be added manually here, for example:
-          // add(MyReactNativePackage())
+          add(BenchmarkPackage())
         },
     )
   }
 
   override fun onCreate() {
+    BenchmarkStartup.captureProcessStartIfNeeded()
     super.onCreate()
     loadReactNative(this)
   }
