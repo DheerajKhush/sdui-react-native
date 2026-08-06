@@ -1,7 +1,7 @@
 import React from 'react';
-import { ScrollView } from 'react-native';
+import { ScrollView, View, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import {BenchmarkSection, useBenchmark} from '../benchmark';
+import { BenchmarkSection, useBenchmark } from '../benchmark';
 import {
   StaticAppStatusHeader,
   StaticSearchHeader,
@@ -12,8 +12,9 @@ import {
   StaticPromoBanner,
   StaticServiceTileGrid,
   StaticBottomNavigationBar,
-  styles,
 } from './components';
+import { BannerCarouselView } from '../sdui/components/BannerCarousel';
+import { useSDUIActionContext } from '../sdui/actions';
 
 const STATIC_SECTION_IDS = [
   'appStatusHeader',
@@ -33,13 +34,14 @@ const STATIC_SECTION_IDS = [
 
 const StaticHomeScreen = () => {
   const benchmark = useBenchmark();
+  const { dispatchAction } = useSDUIActionContext();
 
   React.useEffect(() => {
     benchmark.registerExpectedSections([...STATIC_SECTION_IDS]);
   }, [benchmark]);
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={{ flex: 1 }}>
       <ScrollView
         onLayout={event => {
           benchmark.recordViewportHeight(event.nativeEvent.layout.height);
@@ -53,42 +55,50 @@ const StaticHomeScreen = () => {
         onMomentumScrollEnd={() => benchmark.finishScrollSession('momentum-end')}
         onScrollEndDrag={benchmark.noteScrollEndDrag}
         scrollEventThrottle={16}>
+        
         <BenchmarkSection sectionId="appStatusHeader">
           <StaticAppStatusHeader />
         </BenchmarkSection>
+
         <BenchmarkSection sectionId="searchHeader">
           <StaticSearchHeader />
         </BenchmarkSection>
+
         <BenchmarkSection sectionId="categoryChipBar">
           <StaticChipBar />
         </BenchmarkSection>
+
         <BenchmarkSection sectionId="buyCarHeader">
           <StaticSectionHeader title="Buy car" badge="Up to ₹80,000 off" />
         </BenchmarkSection>
+
         <BenchmarkSection sectionId="buyCarCarousel">
           <StaticFeaturedCardRail
             cards={[
-              { id: 'all_used_cars_card', title: 'All used cars', subtitle: '', image: 'all_used_cars', bgColor: '#073b99' },
-              { id: 'budget_used_cars_card', title: 'Budget used cars', subtitle: '', image: 'budget_used_cars', bgColor: '#073b99' },
-              { id: 'premium_used_cars_card', title: 'Premium used cars', subtitle: '', image: 'premium_used_cars', bgColor: '#073b99' },
-              { id: 'new_cars_card', title: 'New cars', subtitle: '', image: 'new_cars', bgColor: '#073b99' },
-              { id: 'new_bike_card', title: 'New bikes', subtitle: '', image: 'new_bikes', bgColor: '#073b99' },
+              { id: 'all_used_cars_card', title: 'All used cars', image: 'all_used_cars', bgColor: '#073b99' },
+              { id: 'budget_used_cars_card', title: 'Budget used cars', image: 'budget_used_cars', bgColor: '#073b99' },
+              { id: 'premium_used_cars_card', title: 'Premium used cars', image: 'premium_used_cars', bgColor: '#073b99' },
+              { id: 'new_cars_card', title: 'New cars', image: 'new_cars', bgColor: '#073b99' },
+              { id: 'new_bike_card', title: 'New bikes', image: 'new_bikes', bgColor: '#073b99' },
             ]}
           />
         </BenchmarkSection>
+
         <BenchmarkSection sectionId="sellCarHeader">
           <StaticSectionHeader title="Sell your car" />
         </BenchmarkSection>
+
         <BenchmarkSection sectionId="sellCarCarousel">
           <StaticFeaturedCardRail
             cards={[
-              { id: 'sell_your_car_car', title: 'Sell your car', subtitle: '', image: 'sell_your_car', bgColor: '#297a4e' },
-              { id: 'check_car_valuation_card', title: 'Check car valuation', subtitle: '', image: 'check_car_valuation', bgColor: '#297a4e' },
-              { id: 'scrap_your_car_card', title: 'Scrap your car', subtitle: '', image: 'scrap_your_car', bgColor: '#297a4e' },
-              { id: 'exchange_your_car_card', title: 'Exchange your car', subtitle: '', image: 'exchange_your_car', bgColor: '#297a4e' },
+              { id: 'sell_your_car_car', title: 'Sell your car', image: 'sell_your_car', bgColor: '#297a4e' },
+              { id: 'check_car_valuation_card', title: 'Check car valuation', image: 'check_car_valuation', bgColor: '#297a4e' },
+              { id: 'scrap_your_car_card', title: 'Scrap your car', image: 'scrap_your_car', bgColor: '#297a4e' },
+              { id: 'exchange_your_car_card', title: 'Exchange your car', image: 'exchange_your_car', bgColor: '#297a4e' },
             ]}
           />
         </BenchmarkSection>
+
         <BenchmarkSection sectionId="loanSection">
           <StaticIconTileRail
             title="Get loans"
@@ -100,9 +110,15 @@ const StaticHomeScreen = () => {
             ]}
           />
         </BenchmarkSection>
+
         <BenchmarkSection sectionId="heroBanner">
-          <StaticPromoBanner image="orbit_banner" />
+          <TouchableOpacity
+            activeOpacity={0.85}
+            onPress={() => dispatchAction({ type: 'navigate', target: { screenId: 'detail' } })}>
+            <StaticPromoBanner image="orbit_banner" />
+          </TouchableOpacity>
         </BenchmarkSection>
+
         <BenchmarkSection sectionId="carCheckServicesGrid">
           <StaticServiceTileGrid
             title="Car check services"
@@ -116,17 +132,20 @@ const StaticHomeScreen = () => {
             ]}
           />
         </BenchmarkSection>
+
         <BenchmarkSection sectionId="bannerCarousel">
-          <StaticFeaturedCardRail
+          <BannerCarouselView
             cards={[
-              { id: 'carousel_1', title: '', subtitle: '', image: 'Carousel_Widget_1' },
-              { id: 'carousel_2', title: '', subtitle: '', image: 'Carousel_Widget_2' },
+              { id: 'carousel_1', image: 'Carousel_Widget_1' },
+              { id: 'carousel_2', image: 'Carousel_Widget_2' },
             ]}
           />
         </BenchmarkSection>
+
         <BenchmarkSection sectionId="dhoniBanner">
           <StaticPromoBanner image="Dhoni-msite-app-banner" />
         </BenchmarkSection>
+
         <BenchmarkSection sectionId="bottomNavigationBar">
           <StaticBottomNavigationBar
             items={[

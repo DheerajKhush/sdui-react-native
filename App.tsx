@@ -3,15 +3,16 @@ import { StatusBar, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SDUIActionProvider } from './src/sdui/actions';
 import { NavigationShell } from './src/sdui/NavigationShell';
-import {BenchmarkProvider, resolveBenchmarkVariant} from './src/benchmark';
-import type {BenchmarkVariant} from './src/benchmark';
+import { BenchmarkProvider, resolveBenchmarkVariant } from './src/benchmark';
+import type { BenchmarkVariant } from './src/benchmark';
 import StaticHomeScreen from './src/static/StaticHomeScreen';
+import StaticScreenHost from './src/static/StaticScreenHost';
 
 export interface AppProps {
   benchmarkVariant?: BenchmarkVariant;
 }
 
-export default function App({benchmarkVariant}: AppProps) {
+export default function App({ benchmarkVariant }: AppProps) {
   const variant = resolveBenchmarkVariant(benchmarkVariant);
 
   return (
@@ -24,10 +25,13 @@ export default function App({benchmarkVariant}: AppProps) {
         />
         <SafeAreaView style={styles.safeArea} edges={['left', 'right', 'bottom']}>
           {variant === 'static' ? (
+            // Choose between StaticHomeScreen or StaticScreenHost
             <StaticHomeScreen />
           ) : (
             <SDUIActionProvider>
-              <NavigationShell />
+              <NavigationShell
+                ScreenHostComponent={variant === 'static' ? StaticScreenHost : undefined}
+              />
             </SDUIActionProvider>
           )}
         </SafeAreaView>

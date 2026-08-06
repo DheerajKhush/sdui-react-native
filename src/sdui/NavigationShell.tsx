@@ -5,12 +5,17 @@ import {useSDUIActionContext} from './actions';
 import ScreenHost from './ScreenHost';
 import {renderComponent} from './renderer';
 
-export function NavigationShell() {
+type Props = {
+  ScreenHostComponent?: React.ComponentType<{ onScreenResolved?: (screen: any | null) => void }>;
+};
+
+export function NavigationShell({ScreenHostComponent = ScreenHost}: Props = {}) {
   const {navigationState, dispatchAction} = useSDUIActionContext();
   const benchmark = useBenchmark();
   const isHome = navigationState.screenId === 'home';
   const [isHeaderCollapsed, setIsHeaderCollapsed] = React.useState(false);
   const [resolvedScreen, setResolvedScreen] = React.useState<any | null>(null);
+
   const resolvedSections = React.useMemo(
     () => resolvedScreen?.sections ?? [],
     [resolvedScreen],
@@ -24,10 +29,7 @@ export function NavigationShell() {
     [resolvedSections],
   );
   const bottomNav = React.useMemo(
-    () =>
-      resolvedSections.find(
-        (section: any) => section.type === 'BottomNavigationBar',
-      ),
+    () => resolvedSections.find((section: any) => section.type === 'BottomNavigationBar'),
     [resolvedSections],
   );
 
@@ -68,7 +70,6 @@ export function NavigationShell() {
           <Text style={styles.destTitle} numberOfLines={1}>
             {screenTitle}
           </Text>
-          {/* spacer to center title */}
           <View style={styles.backButton} />
         </View>
       )}
@@ -87,7 +88,7 @@ export function NavigationShell() {
         onMomentumScrollEnd={() => benchmark.finishScrollSession('momentum-end')}
         onScrollEndDrag={benchmark.noteScrollEndDrag}
         scrollEventThrottle={16}>
-        <ScreenHost onScreenResolved={setResolvedScreen} />
+        <ScreenHostComponent onScreenResolved={setResolvedScreen} />
       </ScrollView>
 
       {isHome && isHeaderCollapsed && categoryChipBar?.props?.collapseOnScroll !== false && (
@@ -109,9 +110,7 @@ export function NavigationShell() {
 }
 
 const styles = StyleSheet.create({
-  shell: {
-    flex: 1,
-  },
+  shell: { flex: 1 },
   destHeader: {
     backgroundColor: '#402cd3',
     flexDirection: 'row',
