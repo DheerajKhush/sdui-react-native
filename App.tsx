@@ -3,27 +3,40 @@ import { StatusBar, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SDUIActionProvider } from './src/sdui/actions';
 import { NavigationShell } from './src/sdui/NavigationShell';
+import { BenchmarkProvider, resolveBenchmarkVariant } from './src/benchmark';
+import type { BenchmarkVariant } from './src/benchmark';
+import StaticHomeScreen from './src/static/StaticHomeScreen';
 import StaticScreenHost from './src/static/StaticScreenHost';
 
-// Toggle to 'static' for benchmarking the hardcoded render path
-const RENDER_MODE: 'sdui' | 'static' = 'sdui';
+export interface AppProps {
+  benchmarkVariant?: BenchmarkVariant;
+}
 
-export default function App() {
+export default function App({ benchmarkVariant }: AppProps) {
+  const variant = resolveBenchmarkVariant(benchmarkVariant);
+
   return (
-    <View style={styles.root}>
-      <StatusBar
-        barStyle="light-content"
-        translucent
-        backgroundColor="#402cd3"
-      />
-      <SafeAreaView style={styles.safeArea} edges={['left', 'right', 'bottom']}>
-        <SDUIActionProvider>
-          <NavigationShell
-            ScreenHostComponent={RENDER_MODE === 'static' ? StaticScreenHost : undefined}
-          />
-        </SDUIActionProvider>
-      </SafeAreaView>
-    </View>
+    <BenchmarkProvider variant={variant}>
+      <View style={styles.root}>
+        <StatusBar
+          barStyle="light-content"
+          translucent
+          backgroundColor="#402cd3"
+        />
+        <SafeAreaView style={styles.safeArea} edges={['left', 'right', 'bottom']}>
+          {variant === 'static' ? (
+            // Choose between StaticHomeScreen or StaticScreenHost
+            <StaticHomeScreen />
+          ) : (
+            <SDUIActionProvider>
+              <NavigationShell
+                ScreenHostComponent={variant === 'static' ? StaticScreenHost : undefined}
+              />
+            </SDUIActionProvider>
+          )}
+        </SafeAreaView>
+      </View>
+    </BenchmarkProvider>
   );
 }
 

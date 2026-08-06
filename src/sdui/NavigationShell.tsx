@@ -1,32 +1,55 @@
 import React from 'react';
 import {View, Text, ScrollView, TouchableOpacity, StyleSheet} from 'react-native';
+import {BenchmarkSection, useBenchmark} from '../benchmark';
 import {useSDUIActionContext} from './actions';
 import ScreenHost from './ScreenHost';
 import {renderComponent} from './renderer';
-import homeData from '../mock-server/home.json';
 
 type Props = {
-  ScreenHostComponent?: React.ComponentType;
+  ScreenHostComponent?: React.ComponentType<{ onScreenResolved?: (screen: any | null) => void }>;
 };
-
-const homeSections = (homeData as any).screen?.sections ?? [];
-const searchHeader = homeSections.find((s: any) => s.type === 'SearchHeader');
-const categoryChipBar = homeSections.find((s: any) => s.id === 'categoryChipBar');
-const bottomNav = homeSections.find((s: any) => s.type === 'BottomNavigationBar');
 
 export function NavigationShell({ScreenHostComponent = ScreenHost}: Props = {}) {
   const {navigationState, dispatchAction} = useSDUIActionContext();
+  const benchmark = useBenchmark();
   const isHome = navigationState.screenId === 'home';
   const [isHeaderCollapsed, setIsHeaderCollapsed] = React.useState(false);
+  const [resolvedScreen, setResolvedScreen] = React.useState<any | null>(null);
+
+  const resolvedSections = React.useMemo(
+    () => resolvedScreen?.sections ?? [],
+    [resolvedScreen],
+  );
+  const searchHeader = React.useMemo(
+    () => resolvedSections.find((section: any) => section.type === 'SearchHeader'),
+    [resolvedSections],
+  );
+  const categoryChipBar = React.useMemo(
+    () => resolvedSections.find((section: any) => section.id === 'categoryChipBar'),
+    [resolvedSections],
+  );
+  const bottomNav = React.useMemo(
+    () => resolvedSections.find((section: any) => section.type === 'BottomNavigationBar'),
+    [resolvedSections],
+  );
 
   React.useEffect(() => {
     setIsHeaderCollapsed(false);
   }, [navigationState.screenId]);
 
   const handleScroll = React.useCallback((event: any) => {
+    benchmark.recordScrollOffset(event.nativeEvent.contentOffset.y);
     const nextCollapsed = event.nativeEvent.contentOffset.y > 96;
     setIsHeaderCollapsed(prev => (prev === nextCollapsed ? prev : nextCollapsed));
-  }, []);
+  }, [benchmark]);
+
+  const handleScrollViewLayout = React.useCallback(
+    (event: any) => {
+      benchmark.recordViewportHeight(event.nativeEvent.layout.height);
+      benchmark.scheduleInteractiveReady();
+    },
+    [benchmark],
+  );
 
   const goHome = () => {
     dispatchAction({type: 'navigate', target: {screenId: 'home'}});
@@ -47,7 +70,6 @@ export function NavigationShell({ScreenHostComponent = ScreenHost}: Props = {}) 
           <Text style={styles.destTitle} numberOfLines={1}>
             {screenTitle}
           </Text>
-          {/* spacer to center title */}
           <View style={styles.backButton} />
         </View>
       )}
@@ -59,9 +81,14 @@ export function NavigationShell({ScreenHostComponent = ScreenHost}: Props = {}) 
           !isHome && styles.destContentContainer,
         ]}
         showsVerticalScrollIndicator={false}
+        onLayout={handleScrollViewLayout}
         onScroll={isHome ? handleScroll : undefined}
+        onScrollBeginDrag={benchmark.startScrollSession}
+        onMomentumScrollBegin={benchmark.noteMomentumScrollBegin}
+        onMomentumScrollEnd={() => benchmark.finishScrollSession('momentum-end')}
+        onScrollEndDrag={benchmark.noteScrollEndDrag}
         scrollEventThrottle={16}>
-        <ScreenHostComponent />
+        <ScreenHostComponent onScreenResolved={setResolvedScreen} />
       </ScrollView>
 
       {isHome && isHeaderCollapsed && categoryChipBar?.props?.collapseOnScroll !== false && (
@@ -73,7 +100,9 @@ export function NavigationShell({ScreenHostComponent = ScreenHost}: Props = {}) 
 
       {bottomNav && (
         <View style={styles.bottomNavOverlay}>
-          {renderComponent(bottomNav)}
+          <BenchmarkSection sectionId={bottomNav.id}>
+            {renderComponent(bottomNav)}
+          </BenchmarkSection>
         </View>
       )}
     </View>
@@ -81,9 +110,7 @@ export function NavigationShell({ScreenHostComponent = ScreenHost}: Props = {}) 
 }
 
 const styles = StyleSheet.create({
-  shell: {
-    flex: 1,
-  },
+  shell: { flex: 1 },
   destHeader: {
     backgroundColor: '#402cd3',
     flexDirection: 'row',

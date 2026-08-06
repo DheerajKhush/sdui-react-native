@@ -26,11 +26,19 @@ export function BannerCarouselView({cards}: {cards: any[]}) {
   }, [cards]);
 
   useEffect(() => {
+    let rafId: number | null = null;
+
     if (listRef.current && data.length > 1) {
-      requestAnimationFrame(() => {
+      rafId = requestAnimationFrame(() => {
         listRef.current?.scrollToOffset({offset: SNAP_INTERVAL, animated: false});
       });
     }
+
+    return () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
+    };
   }, [data]);
 
   const handleMomentumScrollEnd = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
