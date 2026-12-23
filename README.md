@@ -1,6 +1,6 @@
 <div align="center">
 
-# Server-Driven UI in React Native
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,100:6C5CE7&height=180&section=header&text=Server-Driven%20UI&fontColor=ffffff&fontSize=48&desc=JSON%20schema%2C%20registry%20and%20renderer%20for%20native%20screens&descAlignY=68" alt="Server-Driven%20UI banner" />
 
 **A JSON schema, a component registry and a renderer that turn a server payload into a native home screen.**
 
@@ -11,7 +11,7 @@
 
 </div>
 
-> This is a take-home assignment, built to explore server-driven UI design. It is not affiliated with or endorsed by any company. Screenshots are not added yet.
+> This is a take-home assignment, built to explore server-driven UI design. It is not affiliated with or endorsed by any company.
 
 ## Why this project
 
@@ -24,13 +24,14 @@ In server-driven UI (SDUI) the backend decides what a screen contains and the ap
 - Safe fallback: an unknown component type logs a warning and renders a visible, harmless `FallbackComponent` instead of crashing
 - Generic action model: `navigate`, `update_state`, `open_bottom_sheet`, `compute_value`
 - Tokenized styling boundary: server controls spacing and surfaces, client owns typography and design tokens
-- 12 registered components (headers, chip bar, card and tile rails, grids, banners, bottom navigation)
+- 13 registry keys: 11 distinct components (headers, banner carousel, chip bar, card and tile rails, grid, clickable card, bottom navigation, fallback) plus 2 aliases (`ActionableCard` and `PromoBanner` both map to `ClickableCard`)
 - A hand-written static home screen with the same design system, kept for fair comparison
 - In-app benchmark harness (TTR, TTI, schema parse, view build, scroll frame proxy)
 
 ## Architecture
 
 ```mermaid
+%%{init: {'theme':'dark','themeVariables':{'primaryColor':'#6C5CE7','primaryTextColor':'#fff','lineColor':'#6C5CE7'}}}%%
 flowchart LR
   J["JSON payload (src/mock-server)"] --> S["Schema types (SDUIScreen)"]
   S --> R["Renderer (renderScreen)"]
@@ -97,16 +98,14 @@ The payload is bundled as JSON in `src/mock-server`, so no backend is needed.
 ## Roadmap
 
 - [ ] Fill in the PERF.md benchmark tables on a real device
-- [ ] Register `BannerCarousel` (implemented, not yet in the registry)
 - [ ] Runtime schema validation and version negotiation
 - [ ] Fetch the payload over the network instead of bundling it
 - [ ] Fix remaining TypeScript errors (`npx tsc --noEmit`)
-- [ ] Screenshots
+<!-- - [ ] Screenshots -->
 
 ## License
 
-No license file yet. All rights reserved by default until one is added.
+[MIT](LICENSE)
 
-## Author
-
-Built by **Dheeraj Khushalani** - [GitHub](https://github.com/DheerajKhush) - [LinkedIn](https://www.linkedin.com/in/dheeraj-khushalani)
+---
+Built by [Dheeraj Khushalani](https://github.com/DheerajKhush) · [LinkedIn](https://www.linkedin.com/in/dheeraj-khushalani) · [Medium](https://medium.com/@dheerajkhushalani2000)
