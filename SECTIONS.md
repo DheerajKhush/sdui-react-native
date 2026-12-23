@@ -90,7 +90,7 @@ This document describes the main sections that compose the home screen in the SD
   ```
 
 ### 4. BannerCarousel (Promotional Banner Slider)
-- **Component Type:** `BannerCarousel` (not yet registered; see COMPONENT_REGISTRY.md)
+- **Component Type:** `BannerCarousel` (registered in `src/sdui/registry.tsx`; see COMPONENT_REGISTRY.md)
 - **Data needed:**
   - `cards`: array of card objects with `id` and `image`
 - **Layout:** full-width horizontal carousel with center-focus scaling
