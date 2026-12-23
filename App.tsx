@@ -26,7 +26,9 @@ export default function App({ benchmarkVariant }: AppProps) {
         <SafeAreaView style={styles.safeArea} edges={['left', 'right', 'bottom']}>
           {variant === 'static' ? (
             // Choose between StaticHomeScreen or StaticScreenHost
-            <StaticHomeScreen />
+            <SDUIActionProvider>
+              <StaticHomeScreen />
+            </SDUIActionProvider>
           ) : (
             <SDUIActionProvider>
               <NavigationShell
