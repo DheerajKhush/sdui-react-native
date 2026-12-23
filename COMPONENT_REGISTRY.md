@@ -19,9 +19,9 @@ Each component in the registry includes a name, description, prop contract, and 
 | **BottomNavigationBar** | Fixed bottom tab navigation bar | `items` (array) | Items array contains objects with `id`, `label`, and `icon`. Currently renders all items but does not switch tabs dynamically. Intended for app-level navigation. |
 | **FallbackComponent** | Fallback display for unknown component types | `originalType` (string), `componentId` (string) | Renders a visible warning when an unrecognized component type is encountered. Includes the original type and ID for debugging. Logs unknown types to console. |
 
-## BannerCarousel (Not Yet Registered)
+## BannerCarousel
 
-**Note:** The `BannerCarousel` component is implemented (`src/sdui/components/BannerCarousel.tsx`) but is **not registered** in the component registry. To enable it, add it to `src/sdui/registry.tsx`.
+**Note:** `BannerCarousel` is implemented in `src/sdui/components/BannerCarousel.tsx` and registered in `src/sdui/registry.tsx`.
 
 | Component | Description | Props |
 |---|---|---|
