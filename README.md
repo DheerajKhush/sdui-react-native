@@ -75,8 +75,8 @@ React Native 0.86, React 19, TypeScript, Jest with `react-test-renderer`, `react
 Prerequisites: Node.js 22.11+, Android Studio or Xcode set up for React Native.
 
 ```bash
-git clone https://github.com/DheerajKhush/Cars24_sdui.git
-cd Cars24_sdui
+git clone https://github.com/DheerajKhush/sdui-react-native.git
+cd sdui-react-native
 npm install
 npm start
 # in another terminal

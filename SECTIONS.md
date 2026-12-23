@@ -1,6 +1,6 @@
-# Cars24 Home Screen Sections
+# Home Screen Sections
 
-This document describes the main sections that compose the Cars24 home screen in the SDUI implementation.
+This document describes the main sections that compose the home screen in the SDUI implementation.
 
 ## Implemented Sections
 
@@ -281,7 +281,7 @@ This document describes the main sections that compose the Cars24 home screen in
 
 ## Screen Layout
 
-A typical Cars24 home screen is composed of sections in this order:
+A typical home screen is composed of sections in this order:
 
 1. AppStatusHeader (top chrome)
 2. SearchHeader (prominent search entry point)
